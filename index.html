@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بررسی هوشمند پاسخ‌های آزمون</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-check-double"></i> سیستم تصحیح هوشمند آزمون‌ها</h1>
+
+        <div class="upload-section" id="correct-answers-section">
+            <label for="correct-answers"><i class="fas fa-key"></i> فایل پاسخ‌های صحیح</label>
+            <p>لطفا فایل اکسل حاوی پاسخ‌های صحیح آزمون را بارگذاری کنید</p>
+
+            <div class="file-input-wrapper">
+                <label class="file-input-label" for="correct-answers">
+                    <i class="fas fa-file-excel"></i> انتخاب فایل اکسل
+                </label>
+                <input type="file" id="correct-answers" accept=".xlsx, .xls">
+            </div>
+
+            <div class="progress-container" id="correct-answers-progress">
+                <div class="progress-bar"></div>
+            </div>
+
+            <div class="example-section">
+                <div class="example-title"><i class="fas fa-lightbulb"></i> نمونه فایل پاسخ‌های صحیح</div>
+                <table class="example-table">
+                    <tr>
+                        <th>شماره سوال</th>
+                        <th>پاسخ صحیح</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>...</td>
+                        <td>...</td>
+                    </tr>
+                </table>
+                <p style="font-size: 13px; margin-top: 5px; color: #666;">ستون اول: شماره سوال | ستون دوم: پاسخ صحیح (1
+                    تا 4)</p>
+            </div>
+
+            <div id="correct-answers-status"></div>
+        </div>
+
+        <div class="upload-section" id="student-answers-section">
+            <label for="student-answers"><i class="fas fa-users"></i> فایل پاسخ‌های دانش‌آموزان</label>
+            <p>لطفا فایل اکسل حاوی پاسخ‌های دانش‌آموزان را بارگذاری کنید (شعبه دانش‌آموز باید در ستون دوم باشد)</p>
+
+            <div class="file-input-wrapper">
+                <label class="file-input-label" for="student-answers">
+                    <i class="fas fa-file-excel"></i> انتخاب فایل اکسل
+                </label>
+                <input type="file" id="student-answers" accept=".xlsx, .xls">
+            </div>
+
+            <div class="progress-container" id="student-answers-progress">
+                <div class="progress-bar"></div>
+            </div>
+
+            <div class="example-section">
+                <div class="example-title"><i class="fas fa-lightbulb"></i> نمونه فایل پاسخ‌های دانش‌آموزان</div>
+                <table class="example-table">
+                    <tr>
+                        <th>نام دانش‌آموز</th>
+                        <th>شعبه</th>
+                        <th>1</th>
+                        <th>2</th>
+                        <th>3</th>
+                        <th>...</th>
+                    </tr>
+                    <tr>
+                        <td>محمد احمدی</td>
+                        <td>A</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td>4</td>
+                        <td>...</td>
+                    </tr>
+                    <tr>
+                        <td>فاطمه محمدی</td>
+                        <td>B</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td>4</td>
+                        <td>...</td>
+                    </tr>
+                    <tr>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                    </tr>
+                </table>
+                <p style="font-size: 13px; margin-top: 5px; color: #666;">ردیف اول: شماره سوالات | ستون اول: نام
+                    دانش‌آموزان | ستون دوم: شعبه | سایر سلول‌ها: پاسخ‌ها (1 تا 4)</p>
+            </div>
+
+            <div id="student-answers-status"></div>
+        </div>
+
+        <button id="process-btn" disabled>
+            <i class="fas fa-calculator"></i> محاسبه نتایج
+        </button>
+
+        <div class="results" id="results-section">
+            <h2 style="color: var(--secondary);">
+                <i class="fas fa-chart-bar"></i> نتایج آزمون
+                <span class="student-count" id="student-count-badge">0 دانش‌آموز</span>
+                <span class="question-count" id="question-count-badge">0 سوال</span>
+                <span class="branch-count" id="branch-count-badge">0 شعبه</span>
+            </h2>
+            <div id="results-table"></div>
+            <button id="download-btn" class="download-btn">
+                <i class="fas fa-file-download"></i> دانلود نتایج به صورت اکسل
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
